@@ -20,9 +20,11 @@ Each release carries:
 - the APK
 - `android-latest.json`, the updater manifest for that app
 
-The console's publisher checks the target app's live manifest, verifies the
+The console's publisher checks every target's live manifest, verifies the
 versionCode and signer, then uploads the new APK and manifest to the matching
 tag. Publishing is a deliberate, typed confirmation.
 
-The OmniHub app currently reads its manifest from `pnoch/omnihub-releases`; it
-stays there until an OmniHub update moves its updater URL to this repository.
+OmniHub's primary release is `omnihub-android-latest` here. While installed
+builds still read the legacy `pnoch/omnihub-releases` manifest, each OmniHub
+publish also updates that legacy release. Remove the mirror once an OmniHub
+update has moved the in-app updater URL to this repository.
