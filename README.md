@@ -1,2 +1,28 @@
-# siamcreations-app-releases
-Siamcreations app release artifacts: one tag and android-latest.json per app. Artifact-only; no source, CI or secrets.
+# Siamcreations app releases
+
+This repository is an **artifact bucket**, not a source repository.
+
+Do not add application source, workflows, CI secrets, keystores or credentials.
+Source and CI live in their own repositories; the Siamcreations console signs a
+prebuilt APK and uploads it here.
+
+## Layout
+
+Each app has its own release tag, so apps never compete for one `android-latest`
+tag:
+
+- `omnihub-android-latest` — OmniHub
+- `console-android-latest` — Siamcreations console
+- `<app-slug>-android-latest` — every additional app
+
+Each release carries:
+
+- the APK
+- `android-latest.json`, the updater manifest for that app
+
+The console's publisher checks the target app's live manifest, verifies the
+versionCode and signer, then uploads the new APK and manifest to the matching
+tag. Publishing is a deliberate, typed confirmation.
+
+The OmniHub app currently reads its manifest from `pnoch/omnihub-releases`; it
+stays there until an OmniHub update moves its updater URL to this repository.
