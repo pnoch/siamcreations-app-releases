@@ -12,8 +12,8 @@ Each app has its own release tag, so apps never compete for one `android-latest`
 tag:
 
 - `omnihub-android-latest` — OmniHub
-- `console-android-latest` — Siamcreations console
-- `<app-slug>-android-latest` — every additional app
+- `app-siamcreations-console-android-latest` — Siamcreations console
+- `<full-package-slug>-android-latest` — every additional app
 
 Each release carries:
 
